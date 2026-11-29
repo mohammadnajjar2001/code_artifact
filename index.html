@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عداد الوقت المنقضي | 24 نوفمبر 2026</title>
+    <!-- استيراد خط Cairo من Google Fonts لدعم اللغة العربية بشكل أنيق -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-cairo min-h-screen flex flex-col justify-between relative overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+    <!-- تأثيرات إضاءة خلفية جمالية -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-32 -right-32 w-80 h-80 sm:w-96 sm:h-96 bg-indigo-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute -bottom-32 -left-32 w-80 h-80 sm:w-96 sm:h-96 bg-cyan-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-64 bg-purple-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 flex-grow flex items-center justify-center p-4 sm:p-6 md:p-10">
+        <div class="w-full max-w-4xl mx-auto">
+            
+            <!-- ترويسة الصفحة -->
+            <header class="text-center mb-8 sm:mb-12">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-slate-800/80 shadow-lg mb-5 backdrop-blur-md">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span id="status-badge" class="text-xs sm:text-sm font-semibold text-slate-300 tracking-wide">جاري حساب الوقت المباشر...</span>
+                </div>
+                
+                <h1 id="main-title" class="text-3xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-l from-indigo-400 via-cyan-300 to-emerald-400 mb-3 leading-tight">
+                    الوقت المنقضي منذ الانطلاق
+                </h1>
+                
+                <p class="text-slate-400 text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+                    منذ يوم <span class="text-slate-200 font-bold">الثلاثاء، 24 نوفمبر 2026</span> في تمام الساعة <span class="text-cyan-400 font-bold" dir="ltr">02:00 AM</span>
+                </p>
+            </header>
+
+            <!-- شبكة بطاقات العداد -->
+            <section aria-label="عداد الوقت" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-6 mb-8">
+                
+                <!-- بطاقة الأيام -->
+                <div class="group relative bg-slate-900/70 backdrop-blur-xl border border-slate-800/80 rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/50 hover:shadow-indigo-500/10">
+                    <div class="absolute inset-0 bg-gradient-to-b from-indigo-500/5 to-transparent rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <span id="days" class="text-4xl sm:text-5xl md:text-6xl font-black text-white tabular-nums tracking-tight transition-transform duration-200">00</span>
+                    <span id="days-label" class="mt-2 sm:mt-3 text-sm sm:text-base md:text-lg font-semibold text-indigo-400">يوم</span>
+                </div>
+
+                <!-- بطاقة الساعات -->
+                <div class="group relative bg-slate-900/70 backdrop-blur-xl border border-slate-800/80 rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-cyan-500/10">
+                    <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <span id="hours" class="text-4xl sm:text-5xl md:text-6xl font-black text-white tabular-nums tracking-tight transition-transform duration-200">00</span>
+                    <span id="hours-label" class="mt-2 sm:mt-3 text-sm sm:text-base md:text-lg font-semibold text-cyan-400">ساعة</span>
+                </div>
+
+                <!-- بطاقة الدقائق -->
+                <div class="group relative bg-slate-900/70 backdrop-blur-xl border border-slate-800/80 rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/50 hover:shadow-teal-500/10">
+                    <div class="absolute inset-0 bg-gradient-to-b from-teal-500/5 to-transparent rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <span id="minutes" class="text-4xl sm:text-5xl md:text-6xl font-black text-white tabular-nums tracking-tight transition-transform duration-200">00</span>
+                    <span id="minutes-label" class="mt-2 sm:mt-3 text-sm sm:text-base md:text-lg font-semibold text-teal-400">دقيقة</span>
+                </div>
+
+                <!-- بطاقة الثواني -->
+                <div class="group relative bg-slate-900/70 backdrop-blur-xl border border-slate-800/80 rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-emerald-500/10">
+                    <div class="absolute inset-0 bg-gradient-to-b from-emerald-500/5 to-transparent rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <span id="seconds" class="text-4xl sm:text-5xl md:text-6xl font-black text-emerald-400 tabular-nums tracking-tight transition-transform duration-200">00</span>
+                    <span id="seconds-label" class="mt-2 sm:mt-3 text-sm sm:text-base md:text-lg font-semibold text-emerald-300">ثانية</span>
+                </div>
+
+            </section>
+
+            <!-- بطاقة معلومات إضافية (الوقت الحالي + إجمالي الساعات/الدقائق) -->
+            <section class="bg-slate-900/50 backdrop-blur-md border border-slate-800/60 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+                <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>نقطة البداية: <strong class="text-slate-200">2026/11/24 - 02:00:00 ص</strong></span>
+                </div>
+                
+                <div class="hidden sm:block h-4 w-px bg-slate-800"></div>
+
+                <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>الوقت الحالي: <strong id="current-clock" class="text-slate-200">--:--:--</strong></span>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="relative z-10 text-center py-4 text-xs text-slate-500">
+        يتم تحديث العداد تلقائياً كل ثانية بدقة عالية حسب توقيت جهازك
+    </footer>
+
+    <!-- كود JavaScript لحساب الوقت المنقضي وتحديث الواجهة -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // التاريخ المستهدف: الثلاثاء 24 نوفمبر 2026 الساعة 02:00:00 صباحاً
+            const targetDate = new Date('2026-11-24T02:00:00').getTime();
+
+            // عناصر الواجهة
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            const daysLabelEl = document.getElementById('days-label');
+            const hoursLabelEl = document.getElementById('hours-label');
+            const minutesLabelEl = document.getElementById('minutes-label');
+            const secondsLabelEl = document.getElementById('seconds-label');
+
+            const currentClockEl = document.getElementById('current-clock');
+            const statusBadgeEl = document.getElementById('status-badge');
+            const mainTitleEl = document.getElementById('main-title');
+
+            // دالة لتنسيق الأرقام بإضافة صفر على اليسار للأرقام أقل من 10
+            const padZero = (num) => String(num).padStart(2, '0');
+
+            // دالة قواعد اللغة العربية للتمييز (مفرد، مثنى، جمع)
+            const getArabicUnitLabel = (value, singular, dual, plural) => {
+                if (value === 1) return singular;
+                if (value === 2) return dual;
+                if (value >= 3 && value <= 10) return plural;
+                return singular; // ما فوق 10 يعود للمفرد المنصوب (مثل: 15 يوماً / يوم)
+            };
+
+            // دالة لإضافة تأثير نبضة خفيفة عند تغير الرقم
+            const triggerPopAnimation = (element, newValue) => {
+                if (element.textContent !== newValue) {
+                    element.textContent = newValue;
+                    element.classList.add('scale-110');
+                    setTimeout(() => {
+                        element.classList.remove('scale-110');
+                    }, 150);
+                }
+            };
+
+            // دالة التحديث الرئيسية
+            const updateTimer = () => {
+                try {
+                    const now = new Date();
+                    const nowTime = now.getTime();
+
+                    // تحديث الساعة الحالية في الأسفل
+                    currentClockEl.textContent = now.toLocaleTimeString('ar-EG', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: true
+                    });
+
+                    // حساب الفرق بالملي ثانية
+                    let diff = nowTime - targetDate;
+
+                    // التحقق مما إذا كان التاريخ المستهدف في الماضي (الوقت المنقضي) أو المستقبل
+                    if (diff >= 0) {
+                        statusBadgeEl.textContent = 'عداد الوقت المنقضي (مباشر)';
+                        mainTitleEl.textContent = 'الوقت المنقضي منذ الانطلاق';
+                    } else {
+                        // في حال تم فتح الصفحة قبل 24 نوفمبر 2026، يعرض الوقت المتبقي تلقائياً
+                        diff = Math.abs(diff);
+                        statusBadgeEl.textContent = 'العد التنازلي للانطلاق';
+                        mainTitleEl.textContent = 'الوقت المتبقي حتى الموعد';
+                    }
+
+                    // تحويل الملي ثانية إلى أيام، ساعات، دقائق، وثوانٍ
+                    const totalSeconds = Math.floor(diff / 1000);
+                    const days = Math.floor(totalSeconds / (3600 * 24));
+                    const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+                    const minutes = Math.floor((totalSeconds % 3600) / 60);
+                    const seconds = totalSeconds % 60;
+
+                    // تنسيق القيم
+                    const formattedDays = days < 10 ? padZero(days) : String(days);
+                    const formattedHours = padZero(hours);
+                    const formattedMinutes = padZero(minutes);
+                    const formattedSeconds = padZero(seconds);
+
+                    // تحديث الأرقام مع تأثير الحركة
+                    triggerPopAnimation(daysEl, formattedDays);
+                    triggerPopAnimation(hoursEl, formattedHours);
+                    triggerPopAnimation(minutesEl, formattedMinutes);
+                    triggerPopAnimation(secondsEl, formattedSeconds);
+
+                    // تحديث التسميات العربية بدقة
+                    daysLabelEl.textContent = getArabicUnitLabel(days, 'يوم', 'يومان', 'أيام');
+                    hoursLabelEl.textContent = getArabicUnitLabel(hours, 'ساعة', 'ساعتان', 'ساعات');
+                    minutesLabelEl.textContent = getArabicUnitLabel(minutes, 'دقيقة', 'دقيقتان', 'دقائق');
+                    secondsLabelEl.textContent = getArabicUnitLabel(seconds, 'ثانية', 'ثانيتان', 'ثوانٍ');
+
+                } catch (error) {
+                    console.error('حدث خطأ أثناء تحديث العداد:', error);
+                }
+            };
+
+            // تشغيل التحديث فوراً عند تحميل الصفحة ثم تكراره كل ثانية
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        });
+    </script>
+</body>
+</html>
