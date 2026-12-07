@@ -109,6 +109,26 @@
                 </div>
             </section>
 
+            <section aria-labelledby="message-form-title" class="mt-6 bg-slate-900/70 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-5 sm:p-7 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+                    <div>
+                        <h2 id="message-form-title" class="text-xl font-bold text-white">اترك رسالة تشجيع</h2>
+                        <p class="text-sm text-slate-400 mt-1">شارك كلمة طيبة مع صاحب رحلة الإقلاع عن التدخين.</p>
+                    </div>
+                    <a href="/show" class="text-sm font-semibold text-cyan-300 hover:text-cyan-200 underline underline-offset-4">عرض رسائل التشجيع</a>
+                </div>
+                <form id="message-form" class="grid gap-3 sm:grid-cols-[1fr_2fr_auto]">
+                    <label class="sr-only" for="message-name">اسمك (اختياري)</label>
+                    <input id="message-name" name="name" maxlength="60" placeholder="اسمك (اختياري)" autocomplete="name"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20">
+                    <label class="sr-only" for="message-text">رسالتك</label>
+                    <textarea id="message-text" name="message" required maxlength="500" rows="2" placeholder="اكتب رسالة تشجيع..."
+                        class="w-full resize-y rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"></textarea>
+                    <button type="submit" class="rounded-xl bg-gradient-to-l from-indigo-500 to-cyan-500 px-5 py-3 text-sm font-bold text-white transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60">إرسال الرسالة</button>
+                </form>
+                <p id="message-feedback" role="status" aria-live="polite" class="mt-3 min-h-5 text-sm text-emerald-300"></p>
+            </section>
+
         </div>
     </main>
 
@@ -221,6 +241,49 @@
             // تشغيل التحديث فوراً عند تحميل الصفحة ثم تكراره كل ثانية
             updateTimer();
             setInterval(updateTimer, 1000);
+
+            const messageForm = document.getElementById('message-form');
+            const feedback = document.getElementById('message-feedback');
+            messageForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const button = messageForm.querySelector('button[type="submit"]');
+                const data = new FormData(messageForm);
+                button.disabled = true;
+                feedback.classList.remove('text-rose-300');
+                feedback.classList.add('text-emerald-300');
+                feedback.textContent = 'جارٍ حفظ رسالتك...';
+                try {
+                    const response = await fetch('/api/messages', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name: data.get('name'), message: data.get('message') })
+                    });
+                    const responseText = await response.text();
+                    let result = null;
+                    try {
+                        result = responseText ? JSON.parse(responseText) : null;
+                    } catch (_) {
+                        // Some static hosts return an empty or HTML response for API routes.
+                    }
+                    if (!response.ok) {
+                        const detail = result && result.error ? result.error : `استجابة الخادم غير ناجحة (HTTP ${response.status}).`;
+                        throw new Error(`${detail} تأكد من تشغيل server.py وفتح الموقع عبر http://127.0.0.1:8000.`);
+                    }
+                    if (!result || result.ok !== true) {
+                        throw new Error('الخادم لم يُرجع تأكيدًا بحفظ الرسالة. شغّل server.py وافتح الموقع عبر http://127.0.0.1:8000.');
+                    }
+                    messageForm.reset();
+                    feedback.textContent = 'تم حفظ رسالتك، شكرًا لك!';
+                } catch (error) {
+                    feedback.classList.remove('text-emerald-300');
+                    feedback.classList.add('text-rose-300');
+                    feedback.textContent = error instanceof TypeError
+                        ? 'تعذر الاتصال بخادم الرسائل. شغّل server.py وافتح الموقع عبر http://127.0.0.1:8000.'
+                        : (error.message || 'تعذر حفظ الرسالة.');
+                } finally {
+                    button.disabled = false;
+                }
+            });
         });
     </script>
 </body>
